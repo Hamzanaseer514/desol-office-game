@@ -72,7 +72,7 @@ export const BANTER = {
 export const pick = list => list[Math.floor(Math.random() * list.length)];
 
 // who can say which line, so that each gets recorded in their voice
-const all = ['you', 'hr', 'hina', 'hamid']; // hina and hamid: Waseem and Hamza Ashfaq
+const all = ['you', 'hr', 'hina', 'hamid']; // hina and hamid: Muneeb and Hamza Ashfaq
 export const SPEAKERS = {
   story: { ask: 'hr', busyHina: 'hina', busyHamid: 'hamid', busyYou: 'you', insist: 'hr', doubt: 'hamid', threat: 'hr', agreeHina: 'hina', agreeHamid: 'hamid', agreeYou: 'you', placed: 'hamid', ready: 'hina', start: 'hr' },
   banter: { plus2: all, plus4: all, skip: all, reverse: all, uno: all, caught: ['hr'], busted: all, excuse: all, innocent: ['hr', 'hina', 'hamid'], win: ['you', 'hina', 'hamid'], winHer: ['hr'] },

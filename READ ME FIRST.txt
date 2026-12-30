@@ -18,8 +18,9 @@ THE GAME: "Desol office game.html"
      Kitchens, corridors, router room, landing: every room has one, except the locked ladies' washroom.
      Amjad's (director room) light may not be switched off.
    The washroom off the lobby is the ladies': its door stays shut.
-   Hussam (COO) sits by the "To the moon" poster; the left door on the landing shuts itself.
-   Kabeer Ahmed sits beside Ahmad Zahid, by the entry of the main hall; Tajammal Maqbool sits behind him.
+   Hussam (COO) sits by the "To the moon" poster; the left door on the landing never opens.
+   Right of the office entry: Waseem, with Kabeer Ahmed beside him; Ahmad Zahid sits behind Waseem, Tajammal behind Kabeer.
+   Your room, from your desk to the left: Muneeb, Ahmad Ali, Hamza Ashfaq, Ali. Seats: game/people.js
    Hussam speaks Arabic with English in it (a Yemeni voice); the meaning is written below his words.
    Mam Saliha Ali (Associate HR) sits at the desk beside Hussam. Press E to ask her for leads and prospects:
      she fills in the sheet on her monitor and says when it is ready. Lines of both: game/chat-lines.js

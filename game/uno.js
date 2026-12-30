@@ -24,10 +24,10 @@ export function makeUnoGame({ scene, world, nav, vis, models, character, staff, 
     const home = nav.seats.filter(s => s.kind === 'desk').sort((a, b) => Math.hypot(a.x - person.x, a.z - person.z) - Math.hypot(b.x - person.x, b.z - person.z))[0];
     return { person, x: home.x, z: home.z, yaw: person.yaw, keys: person.keys };
   };
-  const homes = [homeOf('Waseem'), homeOf('Hamza Ashfaq')];
+  const homes = [homeOf('Muneeb'), homeOf('Hamza Ashfaq')];
   const sana = makeAvatar(scene, models, 'maria'); sana.root.visible = false;
   const you = makeActor(character, SHORT), hr = makeActor(sana, HR);
-  const hina = makeActor(homes[0].person.avatar, 'Waseem'), hamid = makeActor(homes[1].person.avatar, 'Hamza Ashfaq');
+  const hina = makeActor(homes[0].person.avatar, 'Muneeb'), hamid = makeActor(homes[1].person.avatar, 'Hamza Ashfaq');
   const actors = [you, hr, hina, hamid];
   ['you', 'hr', 'hina', 'hamid'].forEach((voice, i) => { actors[i].voice = voice; });
   const table = makeTable(scene); table.hide();
