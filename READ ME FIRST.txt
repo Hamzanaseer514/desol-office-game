@@ -1,0 +1,80 @@
+DESOL INT. OFFICE IN 3D
+=======================
+
+THE GAME: "Desol office game.html"
+   Double-click it (Chrome or Edge on a computer).
+   Come in before 11:00, deliver your tickets, keep your energy and reputation up.
+   1 desk   2 chai   3 lunch   4 help a colleague   5 meeting   6 router
+   T next step    E use    Enter answer the phone    Backspace decline
+   WASD walk      V camera
+   7 table tennis   8 foosball   9 Courtyard Clash (fighting game)   O overview
+   Press Start, then pick from the main menu. In the game, M or Esc opens the menu.
+   The day: 11:00 office, 11:30 standup, 1:30 lunch, 3:00 meeting, 5:00 chai, 7:00 close
+     (change them in game/schedule.js, then run: node build.mjs).
+   Meeting (5): you may go up to 30 minutes early; the meeting then starts.
+   Thumb scanner: above the handle of the office door and of the gaming section's door, on the landing.
+     Press E there: thumb, green light, the door opens. From inside use the handle. Both shut themselves.
+   Light switches: face a switch board on the wall and press E.
+     Kitchens, corridors, router room, landing: every room has one, except the locked ladies' washroom.
+     Amjad's (director room) light may not be switched off.
+   The washroom off the lobby is the ladies': its door stays shut.
+   Hussam (COO) sits by the "To the moon" poster; the left door on the landing shuts itself.
+   Kabeer Ahmed sits beside Ahmad Zahid, by the entry of the main hall; Tajammal Maqbool sits behind him.
+   Hussam speaks Arabic with English in it (a Yemeni voice); the meaning is written below his words.
+   Mam Saliha Ali (Associate HR) sits at the desk beside Hussam. Press E to ask her for leads and prospects:
+     she fills in the sheet on her monitor and says when it is ready. Lines of both: game/chat-lines.js
+   Maria (HR) sits in the small room across the landing, and gets up to walk now and then.
+   Hassan bhai (office support) is about in both halls, the game room and the kitchen.
+     H calls him to you. Ask for chai or water, or ask him anything (type it).
+     His lines and the food of each day: game/boys-lines.js
+   Hamza Shafique (SQA) sits in the room across from the meeting room, by its door, and walks about now and then.
+     Go to him and press E for a selfie: he runs away. Catch him and ask again: once or twice more and he gives in,
+     makes his selfie face, and the photo can be saved.
+     His lines: game/shafique-lines.js
+   Ahmad bhai (office support) mostly sits in the lunch room.
+   Settings (main menu or M): day/night, sound, your own keys.
+   Amjad (CTO) sits in the director room. Shut your room's door and see what happens.
+   Chai (2): E for each step, turn the stove off just before it boils over.
+   Table tennis: mouse or A/D moves the paddle, Space serves and smashes.
+   Foosball: mouse or A/D slides your rods, Space kicks.
+   Courtyard Clash (3D fighting): pick Arcade (five fights), 1 vs Computer or 2 Players, then a fighter.
+     D/A forward and back (hold A to block), S crouch, W or a tap of S side step, D D dash.
+     J I punches, K L kicks, U grab, Space rage (health under 30%). Two or three keys in a row make a combo.
+     S + I uppercut lifts him: hit again in the air. D + I and D + L are each fighter's own moves.
+     2 Players: WASD + F G V B T Space, and arrows + J I K L U O (or the number pad). Gamepads work too.
+     Esc in a fight: pause and the full list of moves. Fighters: game/fight-roster.js
+   0 UNO break: HR asks, the team sets the table in the cafe, then you play.
+     Click a card, Space draws, U says UNO, C catches a cheat, X hides a card.
+     Laughter: CC0 recordings from OpenGameArt (assets/laughs/SOURCE.txt).
+     Urdu voices are recorded in the game. Buttons switch Urdu / Roman Urdu and voice.
+   The team: names and titles in game/team.js, photos in assets/team (from desolint.com/about-us).
+     Stand before someone to see their card.
+   The people are Microsoft Rocketbox models (MIT, see "licenses").
+
+1) "Walk through the office.html"
+   Double-click it. It opens in Chrome, Edge or Firefox on a computer.
+   No installation and no internet needed.
+   This version has the real physics: chairs roll, doors are solid,
+   and you can pick up, throw and kick things.
+
+   W A S D  walk            Mouse  look around
+   Shift    run             E      open a door / pick something up
+   F        throw (hold it for more power)
+   G        put down        M      floor plan
+   N        sound on / off  Esc    free the mouse
+
+2) "Desol Int office.glb"
+   A standard 3D file for Blender, Unity, Unreal, Windows 3D Viewer
+   and other 3D programs. Sizes are in metres.
+   Every piece of furniture, door and lamp is its own named object.
+   Doors turn at their hinge.
+   - A .glb file cannot run physics by itself. The weight of the moving
+     things is saved with each object ("mass_kg") for your own project.
+   - It has no lights inside. Add your own lights in your 3D program.
+
+The sizes are estimates made from photos and videos, not measured.
+Free software inside: Three.js (MIT) and Rapier (Apache 2.0).
+See the "licenses" folder.
+
+Faces: put a clear front photo in assets/faces/photos/<name>.jpg, then run
+tools/dump-heads.js, tools/make-faces.py (see the top of each file) and node build.mjs.

@@ -1,0 +1,214 @@
+<canvas id="view" aria-label="3D office game"></canvas>
+<div id="film" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <div id="clock"><b id="clock-time"></b><span id="clock-note"></span><small id="clock-next"></small></div>
+  <div id="goal"><small>Your task</small><span id="goal-text"></span></div>
+  <div id="prompt" hidden></div>
+  <div id="selfie" hidden><div class="frame"></div><b id="selfie-count"></b><div id="selfie-photo" hidden><canvas id="selfie-print" width="900" height="900"></canvas><p>Zabardasti wali selfie</p><div><button id="selfie-save">Photo save karein</button><button id="selfie-close">Theek hai</button></div></div></div>
+  <div id="note" hidden></div>
+  <div id="stats">
+    <label>Energy <b id="energy-value"></b><i><u id="energy-bar"></u></i></label>
+    <label>Reputation <b id="reputation-value"></b><i><u id="reputation-bar" class="rep"></u></i></label>
+    <label class="money">Earned today <b id="earned"></b></label>
+  </div>
+  <button id="urgent" hidden></button>
+  <button id="open-hub">☰ Menu <kbd>M</kbd></button>
+  <button id="call-boy">Hassan bhai ko bulayein <kbd>H</kbd></button>
+  <div id="dot"></div>
+</div>
+<div id="person" hidden><img alt=""><div><b></b><small></small></div></div>
+<div id="talk"></div>
+<div id="ask-boy" hidden>
+  <small>Hassan bhai se poochein</small>
+  <div id="ask-choices"></div>
+  <form id="ask-form"><input id="ask-text" maxlength="80" autocomplete="off" placeholder="Ya khud likhein: wifi nahi chal raha, joke sunao..."><button>Poochein</button></form>
+</div>
+<div id="pause" hidden>
+  <div class="hub">
+    <header><h2>Menu</h2><button id="resume">✕ Wapas game (Esc)</button></header>
+    <div class="columns">
+      <section id="actions">
+        <div id="hub-work"><h3>Kahan jana hai</h3><div id="go-work"></div></div>
+        <div><h3>Games aur break</h3><div id="go-games"></div></div>
+      </section>
+      <section id="board">
+        <h3>Aaj ke tasks</h3><ul id="tasks"></ul>
+      </section>
+      <section id="hub-plan">
+        <h3>Time table</h3><ul id="pause-plan" class="plan"></ul>
+      </section>
+    </div>
+    <p class="keys">WASD walk · Mouse look · Shift run · E use · V camera · F throw · N sound · O overview · T next step · H Hassan bhai</p>
+    <button id="hub-settings">⚙ Settings (din/raat, controls)</button>
+    <button id="to-menu">Main menu par wapas</button>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<div id="settings" hidden>
+  <div class="card">
+    <h2>Settings</h2>
+    <h3>Din / raat</h3><div id="set-sky" class="choices"></div>
+    <h3>Awaaz</h3><div id="set-sound" class="choices"></div>
+    <h3>Controls <small>key par click karein, phir nayi key dabayein</small></h3><div id="set-keys"></div>
+    <div class="choices"><button id="set-reset">Default keys</button><button id="set-close">Ho gaya (Esc)</button></div>
+  </div>
+</div>
+
+<div id="phone" hidden>
+  <div class="bar"><span id="phone-clock"></span><span class="notch"></span><span>4G ▮▮▮</span></div>
+  <div id="phone-avatar"></div>
+  <b id="phone-who"></b>
+  <span id="phone-state"></span>
+  <div class="bubble"><small id="phone-said"></small><p id="phone-text"></p></div>
+  <div class="keys"><button id="phone-decline" class="hangup">Decline  ⌫</button><button id="phone-answer" class="answer"></button></div>
+</div>
+
+<div id="scan" hidden>
+  <div class="card">
+    <h2>Desol Int. · Face attendance</h2>
+    <canvas id="scan-canvas" width="360" height="300"></canvas>
+    <p id="scan-result"></p>
+  </div>
+</div>
+
+<div id="ide" hidden>
+  <header><span class="dots"><i></i><i></i><i></i></span><span id="ide-title">Visual Studio Code</span><button id="ide-boy">Hassan bhai ko bulayein</button><button id="stand">Stand up (Esc)</button></header>
+  <main>
+    <nav aria-label="Activity bar"><span>🗎</span><span>🔍</span><span>⑂</span><span>▷</span></nav>
+    <aside id="explorer">
+      <h3>Explorer</h3>
+      <h4 id="project-name">No folder open</h4>
+      <div id="tree"></div>
+    </aside>
+    <section id="centre">
+      <div class="tabs"><span id="tab">Welcome</span><button id="run" tabindex="-1">▷ Run tests</button></div>
+      <div id="welcome"><h2 id="welcome-title">Open tickets</h2><div id="projects"></div></div>
+      <div id="editor" hidden><pre id="gutter"></pre><pre id="code"></pre></div>
+      <div id="panel"><h3>Terminal</h3><div id="terminal"></div></div>
+    </section>
+    <section id="claude" class="off">
+      <h3>✻ Claude <small>simulated in this game</small></h3>
+      <div id="chat"><div class="msg bot">Open a project first.</div></div>
+      <button id="finish" hidden>Submit to the client</button>
+      <div class="ask"><textarea id="ask" rows="3" placeholder="He types here" readonly tabindex="-1"></textarea><button id="send" tabindex="-1">Send</button></div>
+    </section>
+  </main>
+  <div id="bar">
+    <span>Tell him:</span>
+    <div id="commands"></div>
+    <input id="command" autocomplete="off" placeholder="or type: fix it carefully / run tests / stand up">
+  </div>
+  <div id="cursor"></div>
+  <footer><span>⑂ main</span><span>UTF-8 · JavaScript</span></footer>
+</div>
+
+<div id="end" hidden>
+  <div class="card report">
+    <h2 id="end-title">End of the day</h2>
+    <div id="end-grade"></div>
+    <p><small>Attendance</small><b id="end-attendance"></b></p>
+    <p><small>Tickets</small><b id="end-ticket"></b></p>
+    <p><small>Reputation</small><b id="end-reputation"></b></p>
+    <p><small>Today's pay</small><b id="end-salary"></b></p>
+    <ul id="end-log"></ul>
+    <div id="end-career" hidden><p><small>Career</small><b id="end-points"></b></p><p id="end-review"></p></div>
+    <button id="again">Play another day</button>
+  </div>
+</div>
+
+<div id="arcade" hidden>
+  <div id="arcade-head">
+    <small id="arcade-title"></small>
+    <div id="arcade-line"><span id="arcade-you"></span><b id="arcade-score"></b><span id="arcade-them"></span></div>
+  </div>
+  <p id="arcade-message"></p>
+  <div id="arcade-ask" hidden><span></span><i hidden><u></u></i></div>
+  <div id="arcade-foot">
+    <span id="arcade-hint"></span>
+    <button id="arcade-again" hidden>Rematch</button>
+    <button id="arcade-leave">Leave (Esc)</button>
+  </div>
+</div>
+<div id="clash" hidden></div>
+
+<div id="uno" hidden>
+  <button id="uno-skip">Skip to the cards (Space)</button>
+  <div id="uno-options"><button id="uno-lang"></button><button id="uno-voice"></button></div>
+  <div id="uno-table" hidden>
+    <p><span id="uno-turn"></span> · <span id="uno-others"></span> · colour <b id="uno-colour"></b></p>
+    <div id="uno-pick" hidden><span>Pick a colour:</span></div>
+    <div id="uno-hand"></div>
+    <div id="uno-buttons"><button id="uno-draw"></button><button id="uno-call"></button><button id="uno-catch">Cheating pakro! (C)</button><button id="uno-cheat">Card chupao (X)</button></div>
+  </div>
+</div>
+
+<div id="tour" hidden>
+  <div id="tour-fade"></div>
+  <div id="tour-labels" hidden></div>
+  <div id="tour-title"><small id="tour-part"></small><b id="tour-name"></b></div>
+  <div id="tour-buttons">
+    <button id="tour-next">Next room (Space)</button>
+    <button id="tour-top">View from above</button>
+    <button id="tour-close">Close (Esc)</button>
+  </div>
+</div>
+
+<div id="load">
+  <h1 id="load-title">Preparing the office…</h1>
+  <div id="setup" hidden>
+    <section data-page="title">
+      <p class="tagline">Desol Int. · aap ka office, aap ka din</p>
+      <button data-go="main" class="big" id="menu-start">▶ Start</button>
+      <small>Enter dabayein</small>
+    </section>
+
+    <nav data-page="main" class="list" hidden>
+      <button data-go="career"><b>Career</b><span>Hafta bhar kaam, tarakki</span></button>
+      <button data-go="day"><b>One day at work</b><span>Aik din, apni marzi ka waqt</span></button>
+      <button id="play-free"><b>Explore the office</b><span>No clock, walk anywhere</span></button>
+      <button data-go="games"><b>Mini games</b><span>UNO, table tennis, foosball, fight, chai</span></button>
+      <button id="play-tour"><b>Overview</b><span>See the whole office</span></button>
+      <button data-go="help"><b>How to play</b><span>Controls and rules</span></button>
+      <button id="menu-settings"><b>Settings</b><span>Din/raat, awaaz, controls</span></button>
+      <button data-go="title" class="back">Back</button>
+    </nav>
+
+    <section data-page="career" hidden>
+      <label>Your name <input id="name" maxlength="20" autocomplete="off" placeholder="Ameer Hamza"></label>
+      <div id="career"></div>
+      <button id="restart" hidden>Restart career</button>
+      <p id="history" hidden></p>
+      <button data-go="main" class="back">Back</button>
+    </section>
+
+    <section data-page="day" hidden>
+      <div id="starts"></div>
+      <h3>Aaj ka time table</h3>
+      <ul id="day-plan" class="plan"></ul>
+      <button data-go="main" class="back">Back</button>
+    </section>
+
+    <nav data-page="games" class="list" hidden>
+      <button id="play-uno"><b>UNO break</b><span>HR wants a game</span></button>
+      <button id="play-pingpong"><b>Table tennis</b><span>Game room</span></button>
+      <button id="play-foosball"><b>Foosball</b><span>Game room</span></button>
+      <button id="play-fight"><b>Courtyard Clash</b><span>3D fighting: 15 fighters, 1 ya 2 players</span></button>
+      <button id="play-chai"><b>Chai</b><span>Make it properly</span></button>
+      <button data-go="main" class="back">Back</button>
+    </nav>
+
+    <section data-page="help" hidden>
+      <ol class="how">
+        <li><b>Get in</b>11:00 se pehle face scan karein.</li>
+        <li><b>Deliver</b>Careful is slow and safe. Quick can come back to bite.</li>
+        <li><b>Keep going</b>Energy dekhein: chai, lunch, breaks.</li>
+        <li><b>On time</b>Standup, meeting and lunch have fixed times.</li>
+      </ol>
+      <p class="keys">WASD walk · Mouse look · Shift run · E use · 1–6 tell him where to go · 7–0 games · T next step · Enter answer the phone · V camera · O overview · H Hassan bhai ko bulayein · Esc / P pause</p>
+      <button data-go="main" class="back">Back</button>
+    </section>
+  </div>
+  <p id="fail"></p>
+</div>
